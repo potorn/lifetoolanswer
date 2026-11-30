@@ -1736,3 +1736,63 @@
 .media-variant img { display:block; width:100%; max-height:200px; object-fit:contain; margin-bottom:10px; }
 .editor-preset-controls { border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px; }
 @media(max-width:480px) { .media-fields, .media-variants { grid-template-columns:1fr; } }
+
+/* ── Timer and stopwatch ── */
+.tool-hero { display:block; width:min(100%, 440px); height:auto; margin:14px auto 0; }
+.clock-stage { display:flex; flex-direction:column; gap:4px; }
+.clock-face { position:relative; width:min(100%, 280px); margin:4px auto 8px; aspect-ratio:1; }
+.clock-ring { width:100%; height:100%; transform:rotate(-90deg); }
+.clock-ring-track, .clock-ring-value { fill:none; stroke-width:8; }
+.clock-ring-track { stroke:#e5e7eb; }
+.clock-ring-value { stroke:var(--primary); stroke-linecap:round; transition:stroke-dashoffset .12s linear; }
+.clock-stage[data-phase="paused"] .clock-ring-value { stroke:var(--warning); }
+.clock-stage[data-phase="done"] .clock-ring-value { stroke:var(--success); }
+.clock-digits { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:18%; }
+.clock-time { font-size:clamp(2.1rem, 7vw, 3.15rem); font-weight:800; letter-spacing:-0.04em; line-height:1; font-variant-numeric:tabular-nums; }
+.clock-time-cs { font-size:clamp(1.85rem, 6vw, 2.7rem); }
+.clock-status { margin-top:8px; color:var(--text-muted); font-size:.82rem; font-weight:700; }
+.clock-bar { height:8px; border-radius:99px; background:#e5e7eb; overflow:hidden; margin:4px 0 16px; }
+.clock-bar > span { display:block; height:100%; width:0; background:var(--primary); border-radius:inherit; }
+.clock-inputs { margin-top:8px; }
+.clock-presets, .clock-actions, .clock-sound { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.clock-presets { margin:4px 0 12px; }
+.clock-actions { margin-top:4px; }
+.clock-actions .btn-calc { width:auto; flex:1 1 140px; margin-top:0; }
+.btn-ghost, .clock-presets button {
+  border:1.5px solid var(--border); background:var(--white); color:var(--text);
+  border-radius:8px; padding:10px 12px; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer;
+}
+.clock-presets button { min-width:64px; }
+.btn-ghost:hover, .clock-presets button:hover { border-color:var(--primary); color:var(--primary); }
+.btn-ghost:disabled, .clock-presets button:disabled { opacity:.45; cursor:default; color:var(--text-muted); }
+.btn-ghost[aria-pressed="true"] { border-color:var(--primary); background:var(--primary-light); color:var(--primary); }
+.clock-sound { margin-top:14px; }
+.clock-volume { display:flex; align-items:center; gap:8px; flex:1 1 180px; font-size:.82rem; font-weight:700; color:var(--text-muted); }
+.clock-volume input[type="range"] { flex:1; min-width:88px; accent-color:var(--primary); }
+.clock-volume output { min-width:3em; font-variant-numeric:tabular-nums; color:var(--text); }
+.clock-notify { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:.9rem; font-weight:600; cursor:pointer; }
+.clock-hint { margin-top:8px; color:var(--text-muted); font-size:.78rem; }
+.lap-panel { margin-top:18px; padding-top:14px; border-top:1px solid var(--border); }
+.lap-toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.lap-toolbar h2 { font-size:1rem; font-weight:700; color:var(--text); margin:0; text-transform:none; letter-spacing:0; }
+.lap-empty { margin-top:12px; color:var(--text-muted); font-size:.86rem; }
+.lap-table-wrap { overflow-x:auto; margin-top:8px; }
+.lap-table { font-variant-numeric:tabular-nums; }
+.lap-table caption.theme-sr-only { position:absolute; }
+.lap-fast .lap-split { color:#15803d; font-weight:800; }
+.lap-slow .lap-split { color:#b45309; font-weight:800; }
+.lap-fast { background:#f0fdf4; }
+.lap-slow { background:#fffbeb; }
+.clock-stage:fullscreen, .clock-stage:-webkit-full-screen {
+  width:100%; height:100%; box-sizing:border-box; border-radius:0; margin:0; overflow:auto;
+  background:var(--bg); justify-content:center;
+}
+.clock-stage:fullscreen .clock-face { width:min(70vh, 460px); }
+.clock-stage:fullscreen .clock-time { font-size:clamp(3rem, 10vh, 6.5rem); }
+@media (max-width:540px) {
+  .clock-inputs { flex-direction:column; }
+  .clock-actions .btn-calc, .clock-actions .btn-ghost { flex:1 1 40%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .clock-ring-value, .clock-bar > span { transition:none; }
+}

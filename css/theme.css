@@ -77,5 +77,14 @@
   :root[data-theme="dark"] .editor-workbench button:hover:not(:disabled):not(.editor-export-shortcut) { background:#2e4669; color:#c4ddff; }
   :root[data-theme="dark"] :is(.editor-color-control,.editor-range-label output,#exportQualityValue) { background:var(--theme-soft); border-color:var(--border); color:var(--text); }
   :root[data-theme="dark"] .editor-panel button.editor-primary { background:#2864cd; border-color:#437fe0; color:#fff; }
+  :root[data-theme="dark"] .clock-ring-track { stroke:#34435c; }
+  :root[data-theme="dark"] .clock-bar { background:#34435c; }
+  :root[data-theme="dark"] .clock-ring-value { stroke:var(--primary); }
+  :root[data-theme="dark"] .clock-bar > span { background:var(--primary); }
+  :root[data-theme="dark"] .lap-fast { background:#143228; }
+  :root[data-theme="dark"] .lap-slow { background:#3a3018; }
+  :root[data-theme="dark"] .lap-fast .lap-split { color:#75dba0; }
+  :root[data-theme="dark"] .lap-slow .lap-split { color:#f7c36b; }
+  :root[data-theme="dark"] .clock-stage:fullscreen { background:var(--bg); }
 }
 @media print { .theme-switch { display:none !important; } :root { color-scheme:light; } }
