@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1231899477007391"
+     crossorigin="anonymous"></script>
+  <script src="../js/theme.js?v=20261019-theme1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스톱워치 - 구간 기록·랩 타임 | 생활도구</title>
+  <meta name="description" content="시작·정지·구간 기록으로 걸린 시간을 100분의 1초까지 재세요. 구간과 누적 시간을 비교하고, 가장 빠른·느린 랩을 표시하며 복사와 CSV 저장을 지원합니다.">
+  <link rel="canonical" href="https://lifetoolanswer.com/tools/stopwatch">
+  <meta property="og:url" content="https://lifetoolanswer.com/tools/stopwatch">
+  <meta property="og:title" content="스톱워치 | 생활도구">
+  <meta property="og:description" content="100분의 1초 단위로 시간을 재고 구간 기록의 빠른·느린 랩을 비교하세요. 기록은 복사하거나 CSV로 저장할 수 있습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lifetoolanswer.com/img/hero-stopwatch.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔧</text></svg>">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/tool.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "스톱워치",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://lifetoolanswer.com/tools/stopwatch"
+  }
+  </script>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../css/theme.css?v=20261019-theme2">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">🔧</span>
+        <span class="logo-name">생활<span>도구</span></span>
+      </a>
+      <span class="header-desc">무료 온라인 도구 모음</span>
+      <nav class="header-nav">
+        <a href="/tools/about" class="nav-link">사이트 소개</a>
+        <a href="/tools/guide" class="nav-link">사용방법</a>
+      </nav>
+<div class="theme-switch" role="radiogroup" aria-label="화면 모드" hidden><button type="button" role="radio" data-theme-choice="system" aria-checked="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8M12 16v5"/></svg><span>시스템</span></button><button type="button" role="radio" data-theme-choice="light" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span>라이트</span></button><button type="button" role="radio" data-theme-choice="dark" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg><span>다크</span></button></div><span id="themeStatus" class="theme-sr-only" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+
+<main class="tool-page">
+
+  <nav class="breadcrumb">
+    <a href="/">홈</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>스톱워치</span>
+  </nav>
+
+  <div class="tool-header">
+    <span class="tool-header-icon">⏲️</span>
+    <h1>스톱워치</h1>
+    <p>걸린 시간을 100분의 1초까지 재고, 구간마다 얼마나 달랐는지 남깁니다.</p>
+    <img src="../img/hero-stopwatch.png" class="tool-hero" alt="하늘색 몸체에 흰 테두리와 흰 버튼, 노란 버튼이 있는 스톱워치 일러스트" width="1672" height="941" decoding="async">
+  </div>
+
+  <div class="card clock-stage" id="stopwatchStage">
+    <div class="clock-face">
+      <svg class="clock-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="clock-ring-track" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="clock-digits">
+        <p class="clock-time clock-time-cs" id="clockDisplay" role="timer">00:00.00</p>
+        <p class="clock-status" id="clockStatus" role="status" aria-live="polite">준비</p>
+      </div>
+    </div>
+
+    <div class="clock-actions">
+      <button type="button" class="btn-calc" id="startBtn">시작</button>
+      <button type="button" class="btn-ghost" id="lapBtn" disabled>구간 기록</button>
+      <button type="button" class="btn-ghost" id="resetBtn">초기화</button>
+      <button type="button" class="btn-ghost" id="fullBtn" aria-pressed="false">전체화면</button>
+    </div>
+    <p class="clock-hint">Space 시작·정지 · L 구간 기록 · R 초기화</p>
+
+    <div class="lap-panel">
+      <div class="lap-toolbar">
+        <h2>구간 기록</h2>
+        <div class="clock-actions">
+          <button type="button" class="btn-ghost" id="copyBtn" disabled>기록 복사</button>
+          <button type="button" class="btn-ghost" id="csvBtn" disabled>CSV 저장</button>
+        </div>
+      </div>
+      <p class="clock-hint" id="copyStatus" role="status" aria-live="polite"></p>
+      <p class="lap-empty" id="lapEmpty">아직 구간 기록이 없습니다. 측정을 시작한 뒤 구간 기록을 누르세요.</p>
+      <div class="lap-table-wrap">
+        <table class="ref-table lap-table" id="lapTable" hidden>
+          <caption class="theme-sr-only">구간 시간과 누적 시간. 가장 빠른 구간과 가장 느린 구간을 표시합니다.</caption>
+          <thead>
+            <tr>
+              <th scope="col">랩</th>
+              <th scope="col">구간</th>
+              <th scope="col">누적</th>
+            </tr>
+          </thead>
+          <tbody id="lapBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section class="info-card upgrade-info" aria-labelledby="watchGuide">
+    <h2 id="watchGuide">구간 시간과 누적 시간을 같이 보는 법</h2>
+    <p>스톱워치는 정해 둔 시간에 멈추는 타이머와 반대로, 시작한 뒤 흐른 시간을 계속 보여 줍니다. 화면의 숫자는 분·초와 100분의 1초입니다. 1분이 넘어가면 시가 앞에 붙습니다. 시간은 화면을 몇 번 고쳤는지를 세지 않고, 시작 시각과 지금 시각의 차이로 계산합니다. 그래서 다른 탭을 보다가 돌아와도 그 사이에 흐른 만큼이 반영됩니다.</p>
+    <h3>사용법</h3>
+    <ol class="tool-steps">
+      <li>시작을 누릅니다. Space 키로도 시작하고, 다시 누르면 정지입니다. 정지 뒤에 시작을 누르면 이어서 측정합니다.</li>
+      <li>측정을 멈추지 않은 상태에서 구간 기록 또는 L 키를 누르면 그때까지의 누적 시간과, 직전 기록 이후의 구간 시간이 표에 남습니다. 최근 기록이 위에 표시됩니다.</li>
+      <li>기록이 두 개 이상이고 구간 시간이 서로 다르면, 가장 짧은 구간은 빠르게, 가장 긴 구간은 느리게 표시됩니다. 같은 시간이 여럿이면 그 기록들을 함께 표시합니다.</li>
+      <li>기록 복사는 랩 번호, 구간, 누적을 텍스트로 클립보드에 넣습니다. CSV 저장은 같은 내용을 엑셀에서 열 수 있는 파일로 받습니다.</li>
+      <li>초기화 또는 R 키는 시간과 구간 기록을 모두 지웁니다. 전체화면은 숫자를 크게 보여 주며 Esc로 빠져나옵니다.</li>
+    </ol>
+    <h3>이렇게 쓰면 편합니다</h3>
+    <p>달리기나 수영에서 한 바퀴가 끝날 때마다 구간 기록을 누르면, 누적으로 전체 시간을 보면서 어느 바퀴가 빨라졌는지 바로 비교할 수 있습니다. 요리에서는 손을 씻기 전에 한 단계가 끝난 시각을 찍어 두고, 다음 단계와 견주어 볼 수 있습니다. 발표 연습은 전체 길이와 슬라이드별 시간을 같이 남기기에 맞습니다. 작업 시간을 대략 재어 두고 싶을 때도, 시작과 정지만으로 충분합니다.</p>
+    <p>몇 분 뒤에 알림이 필요하면 <a href="/tools/timer">타이머</a>를 쓰세요. 거리와 페이스를 환산하려면 <a href="/tools/pace">걷기·달리기 페이스 계산기</a>에 구간 기록을 옮겨 적으면 됩니다.</p>
+    <h3>새로고침 뒤에도 측정이 이어집니다</h3>
+    <p>측정 중인지, 그때까지 쌓인 시간, 구간 기록은 이 브라우저에 저장됩니다. 페이지를 새로고침하거나 잠깐 닫았다가 다시 열어도, 측정 중이었다면 그 사이 흐른 시간을 포함해 이어서 표시합니다. 초기화를 누르거나 사이트 데이터를 지우면 기록은 사라집니다. 이 값은 생활도구 서버로 전송되지 않습니다.</p>
+  </section>
+
+  <section class="info-card upgrade-info" aria-labelledby="watchFaq">
+    <h2 id="watchFaq">자주 묻는 질문</h2>
+    <h3>100분의 1초는 얼마나 정확한가요?</h3>
+    <p>화면은 10밀리초 단위로 끊어서 보여 줍니다. 계산 자체는 기기의 현재 시각을 기준으로 하므로, 숫자를 일정 간격으로 더하는 방식보다 탭을 오래 두었을 때 어긋남이 적습니다. 컴퓨터가 잠자기에 들어가거나 시각을 직접 바꾸면 그 영향은 받습니다.</p>
+    <h3>구간과 누적은 어떻게 다른가요?</h3>
+    <p>누적은 시작부터 그 기록을 누른 순간까지의 전체 시간입니다. 구간은 바로 앞 기록 다음부터 이번 기록까지의 시간입니다. 첫 구간의 구간 시간과 누적 시간은 같습니다. 빠른·느린 표시는 구간 시간을 비교한 결과이며, 기록이 하나뿐이거나 모든 구간이 같으면 표시하지 않습니다.</p>
+    <h3>기록을 파일로 남기려면요?</h3>
+    <p>CSV 저장을 누르면 랩, 구간, 누적 열이 있는 파일을 받습니다. 한글 표가 깨지지 않도록 파일 앞에 엑셀용 표시를 넣었습니다. 표 계산 프로그램에 붙여넣을 때는 기록 복사를 쓰면 됩니다. 파일과 복사한 글은 이용자가 선택한 곳에만 남습니다.</p>
+    <h3>새로고침하면 기록이 사라지나요?</h3>
+    <p>초기화를 누르기 전에는 남습니다. 측정 중에 새로고침하면 시계는 계속 흐른 것으로 이어지고, 정지 중에 새로고침하면 멈춰 있던 시간과 구간 기록이 그대로 돌아옵니다. 다른 기기나 다른 브라우저와는 공유되지 않습니다.</p>
+    <h3>타이머와 무엇이 다른가요?</h3>
+    <p>타이머는 정해 둔 시간이 줄어들다가 끝나면 띵동 알림음을 냅니다. 스톱워치는 알림 없이, 흐른 시간과 구간을 재는 도구입니다. 시험 시간이나 요리 타이머는 타이머가 맞고, 연습 기록이나 작업 시간 측정은 스톱워치가 맞습니다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">🔧 생활도구</div>
+      <div>자주 쓰는 온라인 도구를 무료로 제공합니다.</div>
+      <div>계산 결과는 참고용이며 전문가 상담을 대체하지 않습니다.</div>
+      <div class="footer-links">
+        <a href="/tools/privacy">개인정보처리방침</a>
+        <a href="/tools/disclaimer">면책 조항</a>
+      </div>
+      <div style="margin-top:8px;">© 2026 생활도구. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/stopwatch.js"></script>
+</body>
+</html>

@@ -34,6 +34,8 @@ Built with plain HTML + CSS + JS. No framework, package manager, or required bui
 | [퍼센트 계산기](tools/percent.html) | 할인·증감률·역계산 | Percentage Calculator | Discount, change rate, reverse calculation |
 | [부가세 계산기](tools/vat.html) | 공급가액·부가세·합계 역산 | VAT Calculator | Add or reverse 10% VAT |
 | [글자 수 계산기](tools/text-counter.html) | 공백 포함·제외·UTF-8 바이트 | Text Counter | Graphemes, words, lines, UTF-8 bytes |
+| [타이머](tools/timer.html) | 카운트다운, 띵동 알림음, 전체화면 | Timer | Timestamp countdown with a soft two-tone chime |
+| [스톱워치](tools/stopwatch.html) | 100분의 1초, 구간 기록, CSV | Stopwatch | Centisecond laps with copy and CSV export |
 | [예금·적금 계산기](tools/savings.html) | 세전·세후 만기금액 예상 | Savings Calculator | Deposit and installment interest |
 | [QR 코드 생성기](tools/qr.html) | URL·텍스트를 PNG QR로 생성 | QR Generator | Local PNG QR generation |
 | [인코딩·디코딩](tools/encoder.html) | Base64·URL 인코딩과 디코딩 | Encoder / Decoder | UTF-8 Base64 and URL conversion |
@@ -84,6 +86,8 @@ site/
 │   ├── qr.js
 │   ├── savings.js
 │   ├── text-counter.js
+│   ├── timer.js
+│   ├── stopwatch.js
 │   ├── unit.js
 │   └── vat.js
 ├── tools/
@@ -100,6 +104,8 @@ site/
 │   ├── qr.html
 │   ├── savings.html
 │   ├── text-counter.html
+│   ├── timer.html
+│   ├── stopwatch.html
 │   ├── unit.html
 │   └── vat.html
 ├── sitemap.xml
